@@ -18,13 +18,26 @@ def emotion_detector(text_to_analyse):
         result = formatted_response['emotionPredictions'][0]['emotion']
         result['dominant_emotion']=  max(result, key=result.get)
         # print("####### API RESULT:",result)
-
     # If the response status code is 500, set  result to None
-    elif response.status_code == 500:
-        result = None
+    elif response.status_code == 400:
+        result = {
+            "anger": None, 
+            "disgust": None, 
+            "fear": None, 
+            "joy": None, 
+            "sadness": None, 
+            "dominant_emotion":None
+        }
     # For any other unexpected status codes, set result to None
     else:
-        result = None
+        result = {
+            "anger": None, 
+            "disgust": None, 
+            "fear": None, 
+            "joy": None, 
+            "sadness": None, 
+            "dominant_emotion":None
+        }
     # Return the result
     return result
 
